@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'IBM Plex Sans',sans-serif;background:#fff;padding:24px;display:flex;flex-direction:column;gap:20px}
+  .label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#9ca3af;margin-bottom:10px}
+  .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  /* Primary */
+  .btn-primary{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.025em;background:#61eec2;color:#0f172a;border-radius:2px;border:none;cursor:pointer;text-decoration:none}
+  .btn-primary-lg{height:48px;padding:0 32px;font-size:14px;border-radius:6px}
+  /* Secondary */
+  .btn-secondary{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;font-size:13px;font-weight:700;background:#fff;color:#111827;border-radius:2px;border:1px solid #e4e4e7;cursor:pointer;text-decoration:none}
+  /* Ghost dark */
+  .btn-ghost{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;font-size:13px;font-weight:500;color:#a1a1aa;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);border-radius:6px;cursor:pointer;text-decoration:none}
+  /* Outline dark */
+  .btn-outline-demo{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 12px;font-size:12px;font-weight:700;border:1px solid #e4e4e7;color:#374151;border-radius:2px;background:transparent;cursor:pointer}
+  .dark-row{background:#111114;padding:14px 16px;border-radius:2px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .disabled{opacity:.6;pointer-events:none}
+  .note{font-size:9px;color:#9ca3af;margin-top:3px}
+  .stack{display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+</style></head><body>
+<div>
+  <div class="label">Primary CTA</div>
+  <div class="row">
+    <div class="stack"><a class="btn-primary">Book a Demo</a><div class="note">Default 40px</div></div>
+    <div class="stack"><a class="btn-primary btn-primary-lg">Request Audit</a><div class="note">Large 48px (hero)</div></div>
+    <div class="stack"><a class="btn-primary disabled">Disabled</a><div class="note">opacity .6</div></div>
+  </div>
+</div>
+<div>
+  <div class="label">Secondary</div>
+  <div class="row">
+    <div class="stack"><a class="btn-secondary">Talk to our team</a><div class="note">Light section</div></div>
+    <div class="stack"><a class="btn-outline-demo">Demo</a><div class="note">Mobile nav</div></div>
+  </div>
+</div>
+<div>
+  <div class="label">Ghost (dark backgrounds)</div>
+  <div class="dark-row">
+    <a class="btn-ghost">See how it works ↓</a>
+    <a class="btn-ghost" style="color:#fafafa;border-color:rgba(255,255,255,.20)">Hover state</a>
+  </div>
+</div>
+</body></html>

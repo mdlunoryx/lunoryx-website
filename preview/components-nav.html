@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'IBM Plex Sans',sans-serif;background:#0a0a0a;padding:0;display:flex;flex-direction:column}
+  nav{position:relative;background:transparent}
+  .top-bar{height:8px;background:#61eec2}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 24px}
+  .logo{display:flex;align-items:center;gap:10px}
+  .logo-img{width:22px;height:22px;border-radius:50%;background:#61eec2;opacity:.9}
+  .logo-text{font-size:15px;font-weight:700;color:#fafafa;letter-spacing:.02em}
+  .nav-links{display:flex;align-items:center;gap:24px}
+  .nav-link{font-size:13px;color:#a1a1aa;text-decoration:none}
+  .nav-cta{display:inline-flex;align-items:center;height:32px;padding:0 14px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;background:#61eec2;color:#0f172a;border-radius:2px;text-decoration:none}
+  /* scrolled state preview */
+  .nav-scrolled{background:rgba(10,10,10,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
+  .nav-scrolled .nav-link{color:#71717a}
+  .nav-scrolled .logo-text{color:#e4e4e7}
+  .section-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#52525b;padding:10px 24px 4px}
+</style></head><body>
+<div class="section-label">Initial (transparent, dark)</div>
+<nav>
+  <div class="top-bar"></div>
+  <div class="nav-inner">
+    <div class="logo">
+      <div class="logo-img"></div>
+      <span class="logo-text">LUNORYX</span>
+    </div>
+    <div class="nav-links">
+      <a class="nav-link">Monitor</a>
+      <a class="nav-link">Protect</a>
+      <a class="nav-link">Anonymize</a>
+      <a class="nav-link">Deploy</a>
+      <a class="nav-link">Pricing</a>
+    </div>
+    <a class="nav-cta">Book a demo</a>
+  </div>
+</nav>
+<div class="section-label" style="margin-top:8px">Scrolled state (blurred bg)</div>
+<nav class="nav-scrolled">
+  <div class="top-bar"></div>
+  <div class="nav-inner">
+    <div class="logo">
+      <div class="logo-img"></div>
+      <span class="logo-text" style="color:#e4e4e7">LUNORYX</span>
+    </div>
+    <div class="nav-links">
+      <a class="nav-link" style="color:#71717a">Monitor</a>
+      <a class="nav-link" style="color:#71717a">Protect</a>
+      <a class="nav-link" style="color:#71717a">Anonymize</a>
+      <a class="nav-link" style="color:#71717a">Deploy</a>
+      <a class="nav-link" style="color:#71717a">Pricing</a>
+    </div>
+    <a class="nav-cta">Book a demo</a>
+  </div>
+</nav>
+</body></html>

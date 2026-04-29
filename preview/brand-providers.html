@@ -1,0 +1,63 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #09090b; padding: 28px; display: flex; flex-direction: column; gap: 24px; }
+
+  .section-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; color: #52525b; margin-bottom: 12px; }
+
+  .grid { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .logo-item { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .logo-box { width: 60px; height: 60px; background: #18181b; border: 1px solid rgba(255,255,255,.08); display: flex; align-items: center; justify-content: center; padding: 12px; }
+  .logo-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .logo-name { font-size: 10px; color: #52525b; text-align: center; font-family: 'JetBrains Mono', monospace; }
+
+  .logo-box-broken { width: 60px; height: 60px; background: #18181b; border: 1px dashed rgba(251,191,36,.30); display: flex; align-items: center; justify-content: center; }
+  .broken-text { font-size: 9px; font-weight: 700; color: rgba(251,191,36,.40); text-align: center; font-family: 'JetBrains Mono', monospace; line-height: 1.3; }
+  .logo-name-warn { font-size: 10px; color: rgba(251,191,36,.50); text-align: center; font-family: 'JetBrains Mono', monospace; }
+
+  .note { background: #111113; border: 1px solid rgba(255,255,255,.06); padding: 16px 18px; }
+  .note-title { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: #52525b; margin-bottom: 10px; }
+  .note-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,.04); font-size: 12px; }
+  .note-row:last-child { border-bottom: none; }
+  .note-key { color: #71717a; }
+  .note-val { color: #a1a1aa; font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+  .note-warn { color: rgba(251,191,36,.60); font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+  .note-ok { color: #34d399; font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+</style></head><body>
+
+<!-- Confirmed -->
+<div>
+  <div class="section-label">Confirmed — 9 models</div>
+  <div class="grid">
+    <div class="logo-item"><div class="logo-box"><img src="../assets/providers/openai.svg" alt="ChatGPT"></div><div class="logo-name">ChatGPT</div></div>
+    <div class="logo-item"><div class="logo-box"><img src="../assets/providers/anthropic.svg" alt="Claude"></div><div class="logo-name">Claude</div></div>
+    <div class="logo-item"><div class="logo-box"><img src="../assets/providers/gemini.svg" alt="Gemini"></div><div class="logo-name">Gemini</div></div>
+    <div class="logo-item"><div class="logo-box"><img src="../assets/providers/mistral.svg" alt="Mistral"></div><div class="logo-name">Mistral</div></div>
+    <div class="logo-item"><div class="logo-box"><img src="../assets/providers/deepseek.svg" alt="DeepSeek"></div><div class="logo-name">DeepSeek</div></div>
+    <div class="logo-item"><div class="logo-box"><img src="../assets/providers/perplexity.svg" alt="Perplexity"></div><div class="logo-name">Perplexity</div></div>
+    <div class="logo-item"><div class="logo-box"><img src="../assets/providers/ollama.svg" alt="Ollama"></div><div class="logo-name">Ollama</div></div>
+    <div class="logo-item"><div class="logo-box"><img src="../assets/providers/qwen.png" alt="Qwen"></div><div class="logo-name">Qwen</div></div>
+    <div class="logo-item"><div class="logo-box"><img src="../assets/providers/kimi.png" alt="Kimi"></div><div class="logo-name">Kimi</div></div>
+  </div>
+</div>
+
+<!-- Still broken -->
+<div>
+  <div class="section-label">Needs logo file — 1 model</div>
+  <div class="grid">
+    <div class="logo-item"><div class="logo-box-broken"><div class="broken-text">NO<br>LOGO</div></div><div class="logo-name-warn">Grok</div></div>
+  </div>
+</div>
+
+<!-- Normalization decisions -->
+<div class="note">
+  <div class="note-title">Naming convention — model (not company)</div>
+  <div class="note-row"><span class="note-key">OpenAI → ChatGPT</span><span class="note-val">logo is OpenAI ≈ ChatGPT, close enough</span></div>
+  <div class="note-row"><span class="note-key">Anthropic → Claude</span><span class="note-val">logo is Anthropic — Claude logo if preferred</span></div>
+  <div class="note-row"><span class="note-key">Google → Gemini</span><span class="note-ok">✓ Gemini logo confirmed</span></div>
+  <div class="note-row"><span class="note-key">xAI → Grok</span><span class="note-warn">SVG file is empty — please provide</span></div>
+</div>
+
+</body></html>

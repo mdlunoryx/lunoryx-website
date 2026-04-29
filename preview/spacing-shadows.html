@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'IBM Plex Sans',sans-serif;background:#f9fafb;padding:24px;display:flex;flex-direction:column;gap:20px}
+  .label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#9ca3af;margin-bottom:10px}
+  .row{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+  .shadow-card{background:#fff;border-radius:2px;padding:16px 20px;font-size:12px;color:#374151;font-weight:500;width:160px;flex-shrink:0}
+  .note{font-size:9px;color:#9ca3af;margin-top:6px;line-height:1.4}
+  .dark-block{background:#111114;border-radius:2px;padding:16px 20px;width:160px;flex-shrink:0}
+  .dark-name{font-size:12px;font-weight:500;color:#e4e4e7}
+</style></head><body>
+<div>
+  <div class="label">Light Section Shadows</div>
+  <div class="row">
+    <div>
+      <div class="shadow-card" style="border:1px solid #e5e7eb;box-shadow:0 1px 2px rgba(0,0,0,.05)">Shadow sm<div class="note">At rest · 1px border + subtle drop</div></div>
+    </div>
+    <div>
+      <div class="shadow-card" style="border:1px solid #e5e7eb;box-shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04)">Shadow card<div class="note">Default card resting state</div></div>
+    </div>
+    <div>
+      <div class="shadow-card" style="border:1px solid #e5e7eb;box-shadow:0 20px 50px -12px rgba(0,0,0,.10)">Shadow hover<div class="note">On hover · large soft shadow</div></div>
+    </div>
+  </div>
+</div>
+<div>
+  <div class="label">Dark Section Borders (no shadow)</div>
+  <div class="row">
+    <div class="dark-block" style="border:1px solid rgba(255,255,255,.10)"><div class="dark-name">Border 10%</div><div class="note" style="color:#52525b">Standard dark card border</div></div>
+    <div class="dark-block" style="border:1px solid rgba(255,255,255,.06)"><div class="dark-name">Border 6%</div><div class="note" style="color:#52525b">Inner / soft dividers</div></div>
+    <div class="dark-block" style="border:1px solid rgba(148,163,184,.15)"><div class="dark-name">Border slate</div><div class="note" style="color:#52525b">Highlighted panel (Lunoryx layer)</div></div>
+  </div>
+</div>
+</body></html>

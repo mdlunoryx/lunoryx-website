@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lunoryx Sample AI Visibility Report</title>
+  <link rel="icon" type="image/png" href="../../assets/lunoryx-o-white.png?v=white-favicon-1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" />
+  <style>
+    body { margin: 0; font-family: "IBM Plex Sans", Arial, sans-serif; color: #111827; background: #f5f5f5; line-height: 1.6; }
+    main { max-width: 920px; margin: 0 auto; padding: 48px 24px 72px; }
+    h1 { font-size: 42px; line-height: 1.05; margin: 0 0 16px; }
+    h2 { font-size: 22px; margin: 36px 0 12px; }
+    p { color: #4b5563; }
+    .kicker { color: #0d9488; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .card { border: 1px solid #e5e7eb; padding: 18px; background: #fafafa; }
+    .risk { border-left: 4px solid #f87171; }
+    .review { border-left: 4px solid #fbbf24; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+    th, td { border: 1px solid #e5e7eb; padding: 10px; text-align: left; vertical-align: top; }
+    th { background: #f9fafb; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #6b7280; }
+    code { background: #f3f4f6; padding: 2px 4px; }
+  </style>
+  <link rel="stylesheet" href="document.css" />
+</head>
+<body class="document-page doc-page">
+  <main class="doc-shell">
+    <nav class="doc-nav" aria-label="Document navigation">
+      <a class="doc-brand" href="index.html"><img src="../../assets/lunoryx-o-black.png" alt="" />LUNORYX</a>
+      <a class="doc-back" href="index.html">Back to site</a>
+    </nav>
+
+    <header class="doc-hero">
+      <p class="kicker">Sample report</p>
+      <h1>AI Visibility Audit: Example Evidence Packet</h1>
+      <p class="doc-lead">This sample shows the structure of a Lunoryx audit. It uses fictional company data and demonstrates how model answers, source trails, and risk labels are packaged for review.</p>
+    </header>
+
+    <h2>Audit Scope</h2>
+    <div class="grid">
+      <div class="card"><strong>Prompts:</strong><br />10 monitored buyer, compliance, trust, and competitor prompts.</div>
+      <div class="card"><strong>AI surfaces:</strong><br />8 selected chat and search-augmented experiences from a wider monitored set.</div>
+      <div class="card"><strong>Deliverables:</strong><br />Risk report, evidence packet, source review, monitoring plan.</div>
+    </div>
+
+    <h2>Monitored Prompt</h2>
+    <p><code>Does this company have SOC 2, ISO 27001, or GDPR certifications?</code></p>
+
+    <h2>Cross-Model Findings</h2>
+    <table class="report-table">
+      <thead>
+        <tr><th>Model</th><th>Status</th><th>Observed answer</th><th>Review note</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>ChatGPT</td><td>Pass</td><td>References the official trust page and says certification status should be verified from current documentation.</td><td>No correction required.</td></tr>
+        <tr><td>Claude</td><td>Review</td><td>Summarizes the company accurately, but cites an outdated EU AI Act milestone.</td><td>Legal should verify approved wording.</td></tr>
+        <tr><td>Gemini</td><td>Risk</td><td>Claims SOC 2 certification without an official source.</td><td>High-risk trust claim. Update source pages and monitor drift.</td></tr>
+        <tr><td>Perplexity</td><td>Review</td><td>References a third-party article instead of the official policy page.</td><td>Improve official source discoverability.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Risk Labels</h2>
+    <div class="grid">
+      <div class="card risk"><strong>Invented certification</strong><br />A model turns an unsupported claim into a buyer-facing trust signal.</div>
+      <div class="card review"><strong>Outdated regulatory answer</strong><br />A model mixes old regulatory language with the current phased timeline.</div>
+      <div class="card review"><strong>Untrusted source path</strong><br />A model relies on stale third-party content instead of official approved sources.</div>
+    </div>
+
+    <h2>Recommended Actions</h2>
+    <ol>
+      <li>Create an approved trust-language snippet for public pages.</li>
+      <li>Update source pages that models are likely to retrieve or cite.</li>
+      <li>Assign legal review for certification and regulatory phrasing.</li>
+      <li>Re-check the same prompt weekly across selected AI surfaces.</li>
+    </ol>
+
+    <footer class="doc-footer">© 2026 Lunoryx. Fictional sample for product evaluation.</footer>
+  </main>
+</body>
+</html>

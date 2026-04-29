@@ -1,0 +1,62 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #09090b; padding: 32px; display: flex; gap: 20px; align-items: flex-start; }
+
+  .card {
+    background: #111113;
+    border: 1px solid rgba(255,255,255,.08);
+    width: 260px;
+  }
+
+  /* Header */
+  .card-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .card-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: #52525b; font-family: 'JetBrains Mono', monospace; }
+  .card-live { display: flex; align-items: center; gap: 5px; font-size: 10px; color: #34d399; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+  .live-dot { width: 5px; height: 5px; border-radius: 50%; background: #34d399; }
+
+  /* Row */
+  .row { display: flex; justify-content: space-between; align-items: center; padding: 13px 20px; border-bottom: 1px solid rgba(255,255,255,.04); }
+  .row:last-child { border-bottom: none; }
+  .row-key { font-size: 13px; color: #71717a; font-weight: 400; }
+  .row-val { font-size: 12px; font-weight: 700; font-family: 'JetBrains Mono', monospace; letter-spacing: .06em; }
+
+  /* Shield row */
+  .shield-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; border-bottom: 1px solid rgba(255,255,255,.04); }
+  .shield-row:last-child { border-bottom: none; }
+  .shield-name { font-size: 13px; color: #e4e4e7; font-weight: 400; }
+  .shield-tag { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-family: 'JetBrains Mono', monospace; }
+</style></head><body>
+
+<!-- Security card -->
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">Security</span>
+    <span class="card-live"><span class="live-dot"></span>Verified</span>
+  </div>
+  <div class="row"><span class="row-key">Zero-Trust</span><span class="row-val" style="color:#34d399">Active</span></div>
+  <div class="row"><span class="row-key">Sovereignty</span><span class="row-val" style="color:#34d399">EU Only</span></div>
+  <div class="row"><span class="row-key">Encryption</span><span class="row-val" style="color:#a1a1aa">AES-256</span></div>
+  <div class="row"><span class="row-key">Access</span><span class="row-val" style="color:#a1a1aa">RBAC + SSO</span></div>
+</div>
+
+<!-- Shields card -->
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">Shields</span>
+    <span class="card-title">4 Modules</span>
+  </div>
+  <div class="shield-row"><span class="shield-name">Monitor</span><span class="shield-tag" style="color:#34d399">Live</span></div>
+  <div class="shield-row"><span class="shield-name">Protect</span><span class="shield-tag" style="color:#34d399">Live</span></div>
+  <div class="shield-row"><span class="shield-name">Anonymize</span><span class="shield-tag" style="color:#52525b">Q3 2026</span></div>
+  <div class="shield-row"><span class="shield-name">Deploy</span><span class="shield-tag" style="color:#52525b">Preview</span></div>
+</div>
+
+</body></html>

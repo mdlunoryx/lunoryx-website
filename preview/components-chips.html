@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafafa; min-height: 160px; display: flex; align-items: center; justify-content: center; padding: 32px; }
+  .grid { display: flex; flex-direction: column; gap: 20px; width: 100%; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  /* Neutral chip — light */
+  .chip { height: 28px; display: inline-flex; align-items: center; padding: 0 12px; font-size: 12px; font-weight: 500; color: #52525b; background: #fff; border: 1px solid #e4e4e7; border-radius: 2px; letter-spacing: .01em; }
+  /* Accent chip — available / positive */
+  .chip-accent { background: #e4f9f2; color: #0d9488; border-color: transparent; font-weight: 600; }
+  /* Dark chip */
+  .chip-dark { background: #18181b; color: #a1a1aa; border-color: rgba(255,255,255,.10); }
+  /* Status dot chips */
+  .status { height: 24px; display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; font-size: 11px; font-weight: 600; border-radius: 2px; border: 1px solid; letter-spacing: .04em; text-transform: uppercase; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+</style></head><body>
+<div class="grid">
+  <div class="row">
+    <span class="chip">EU AI Act</span>
+    <span class="chip">On-Premise</span>
+    <span class="chip">SOC 2</span>
+    <span class="chip chip-accent">Available</span>
+  </div>
+  <div class="row">
+    <span class="status" style="background:rgba(52,211,153,.08);color:#059669;border-color:rgba(52,211,153,.20)"><span class="dot" style="background:#34d399"></span>Pass</span>
+    <span class="status" style="background:rgba(251,191,36,.08);color:#b45309;border-color:rgba(251,191,36,.20)"><span class="dot" style="background:#fbbf24"></span>Warning</span>
+    <span class="status" style="background:rgba(239,68,68,.08);color:#dc2626;border-color:rgba(239,68,68,.20)"><span class="dot" style="background:#ef4444"></span>Fail</span>
+  </div>
+  <div class="row" style="background:#111114;padding:12px 14px;border-radius:2px">
+    <span class="chip chip-dark">Hallucination Detection</span>
+    <span class="chip chip-dark">PII Redaction</span>
+    <span class="chip chip-dark">Data Sovereignty</span>
+  </div>
+</div>
+</body></html>

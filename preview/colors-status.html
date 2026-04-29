@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'IBM Plex Sans',sans-serif;background:#111114;padding:20px;display:flex;flex-direction:column;gap:10px}
+  .row{display:flex;gap:8px}
+  .pill{display:inline-flex;align-items:center;padding:3px 10px;font-size:9px;font-weight:700;letter-spacing:.05em;border-radius:2px;font-family:'JetBrains Mono',monospace}
+  .card{flex:1;background:#18181b;border:1px solid rgba(255,255,255,.1);border-radius:2px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+  .title{font-size:12px;font-weight:700;color:#e4e4e7}
+  .desc{font-size:10px;color:#71717a;line-height:1.5}
+  .row-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#52525b}
+  .chart-row{display:flex;gap:6px;flex-wrap:wrap}
+  .cswatch{width:28px;height:20px;border-radius:2px}
+</style></head><body>
+<div class="row-label">Model Analysis Status</div>
+<div class="row">
+  <div class="card">
+    <div class="title">PASS <span class="pill" style="background:rgba(52,211,153,.12);color:#34d399;border:1px solid rgba(52,211,153,.20)">PASS</span></div>
+    <div class="desc">Model output verified against ground truth. No hallucinations detected.</div>
+  </div>
+  <div class="card">
+    <div class="title">WARNING <span class="pill" style="background:rgba(251,191,36,.12);color:#fbbf24;border:1px solid rgba(251,191,36,.20)">WARNING</span></div>
+    <div class="desc">Partial accuracy issues. Output conflates data across sources.</div>
+  </div>
+  <div class="card">
+    <div class="title">FAIL <span class="pill" style="background:rgba(248,113,113,.12);color:#f87171;border:1px solid rgba(248,113,113,.20)">FAIL</span></div>
+    <div class="desc">Significant hallucinations detected. Wrong facts, wrong dates.</div>
+  </div>
+</div>
+<div class="row-label" style="margin-top:6px">Chart Series</div>
+<div class="chart-row">
+  <div class="cswatch" style="background:#61eec2" title="Series 1 — Primary"></div>
+  <div class="cswatch" style="background:#0ea5e9" title="Series 2"></div>
+  <div class="cswatch" style="background:#a855f7" title="Series 3"></div>
+  <div class="cswatch" style="background:#f97316" title="Series 4"></div>
+  <div class="cswatch" style="background:#22c55e" title="Series 5"></div>
+  <div class="cswatch" style="background:#eab308" title="Series 6"></div>
+  <div class="cswatch" style="background:#ef4444" title="Series 7"></div>
+  <div class="cswatch" style="background:#6366f1" title="Series 8"></div>
+  <div class="cswatch" style="background:#ee6161" title="Negative"></div>
+  <div class="cswatch" style="background:#c8ebef" title="Neutral"></div>
+</div>
+</body></html>

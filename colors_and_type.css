@@ -1,0 +1,397 @@
+/**
+ * LUNORYX DESIGN SYSTEM — Token Library
+ * Source: lunoryx_website/styles.css (Tailwind CSS v4 theme)
+ * Fonts: IBM Plex Sans (display/UI), JetBrains Mono (code/technical)
+ *
+ * Usage: Import this file before your component styles.
+ * Fonts are loaded from Google Fonts — include the @import below.
+ */
+
+/* ─── Google Fonts ─── */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  /* ═══════════════════════════════════════════
+     TYPOGRAPHY
+  ═══════════════════════════════════════════ */
+
+  /* Font families */
+  --font-display:    'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-body:       'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono:       'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Font weights */
+  --fw-light:        300;
+  --fw-regular:      400;
+  --fw-medium:       500;
+  --fw-semibold:     600;
+  --fw-bold:         700;
+
+  /* Type scale */
+  --text-xs:         0.75rem;    /* 12px */
+  --text-sm:         0.875rem;   /* 14px */
+  --text-base:       1rem;       /* 16px */
+  --text-lg:         1.125rem;   /* 18px */
+  --text-xl:         1.25rem;    /* 20px */
+  --text-2xl:        1.5rem;     /* 24px */
+  --text-3xl:        1.875rem;   /* 30px */
+  --text-4xl:        2.25rem;    /* 36px */
+  --text-5xl:        3rem;       /* 48px */
+  --text-6xl:        3.75rem;    /* 60px */
+  --text-7xl:        4.5rem;     /* 72px */
+
+  /* Line heights */
+  --lh-tight:        1.1;
+  --lh-snug:         1.25;
+  --lh-normal:       1.5;
+  --lh-relaxed:      1.7;
+
+  /* Letter spacing */
+  --ls-tight:        -0.025em;
+  --ls-normal:       0;
+  --ls-wide:         0.025em;
+  --ls-wider:        0.05em;
+  --ls-widest:       0.15em;   /* kickers / uppercase labels */
+
+  /* Semantic type roles */
+  --type-hero:       700 clamp(3rem, 7vw, 4.5rem) / var(--lh-tight) var(--font-display);
+  --type-h1:         700 var(--text-5xl) / var(--lh-tight) var(--font-display);
+  --type-h2:         700 var(--text-4xl) / var(--lh-snug) var(--font-display);
+  --type-h3:         700 var(--text-2xl) / var(--lh-snug) var(--font-display);
+  --type-h4:         700 var(--text-xl)  / var(--lh-snug) var(--font-display);
+  --type-body-lg:    var(--fw-light) var(--text-lg) / var(--lh-relaxed) var(--font-body);
+  --type-body:       var(--fw-regular) var(--text-base) / var(--lh-normal) var(--font-body);
+  --type-body-sm:    var(--fw-regular) var(--text-sm)  / var(--lh-normal) var(--font-body);
+  --type-kicker:     700 0.6875rem / 1 var(--font-body);  /* 11px uppercase label */
+  --type-mono:       var(--fw-regular) var(--text-sm) / var(--lh-normal) var(--font-mono);
+  --type-mono-xs:    var(--fw-regular) var(--text-xs) / var(--lh-normal) var(--font-mono);
+
+
+  /* ═══════════════════════════════════════════
+     COLORS — BRAND PALETTE
+  ═══════════════════════════════════════════ */
+
+  /* Primary (mint green) */
+  --color-primary:             #61eec2;
+  --color-primary-dark:        #4fe6bb;
+  --color-primary-light:       #e4f9f2;
+  --color-primary-foreground:  #0f172a;   /* text on primary bg */
+  --color-primary-24:          rgba(97, 238, 194, 0.24);
+
+  /* ═══════════════════════════════════════════
+     COLORS — NEUTRAL SCALE (Zinc)
+  ═══════════════════════════════════════════ */
+
+  --color-zinc-50:   #fafafa;
+  --color-zinc-100:  #f4f4f5;
+  --color-zinc-200:  #e4e4e7;
+  --color-zinc-300:  #d4d4d8;
+  --color-zinc-400:  #a1a1aa;
+  --color-zinc-500:  #71717a;
+  --color-zinc-600:  #52525b;
+  --color-zinc-700:  #3f3f46;
+  --color-zinc-800:  #27272a;
+  --color-zinc-900:  #18181b;
+  --color-zinc-950:  #09090b;
+
+  /* Gray scale (also used) */
+  --color-gray-50:   #f9fafb;
+  --color-gray-100:  #f3f4f6;
+  --color-gray-200:  #e5e7eb;
+  --color-gray-300:  #d1d5db;
+  --color-gray-400:  #9ca3af;
+  --color-gray-500:  #6b7280;
+  --color-gray-600:  #4b5563;
+  --color-gray-700:  #374151;
+  --color-gray-800:  #1f2937;
+  --color-gray-900:  #111827;
+
+  /* ═══════════════════════════════════════════
+     COLORS — SEMANTIC (Light Mode)
+  ═══════════════════════════════════════════ */
+
+  /* Surfaces */
+  --color-page:             #f7f7f7;
+  --color-surface:          #ffffff;
+  --color-surface-variant:  #fafafa;
+  --color-landing-cta:      #f5f5f5;
+
+  /* Borders */
+  --color-border:           #e5e7eb;   /* gray-200 */
+  --color-border-strong:    #e4e4e7;   /* zinc-200 */
+  --color-border-soft:      #d4d4d8;   /* zinc-300 */
+
+  /* Foregrounds (light mode) */
+  --color-fg-1:             #111827;   /* gray-900 — headings */
+  --color-fg-2:             #374151;   /* gray-700 — body */
+  --color-fg-3:             #4b5563;   /* gray-600 — secondary body */
+  --color-fg-4:             #6b7280;   /* gray-500 — muted */
+  --color-fg-5:             #9ca3af;   /* gray-400 — disabled/placeholder */
+  --color-fg-secondary:     #7a7f7d;   /* brand secondary */
+
+  /* ═══════════════════════════════════════════
+     COLORS — SEMANTIC (Dark Mode)
+  ═══════════════════════════════════════════ */
+
+  /* Dark surfaces */
+  --color-dark-hero:        #0a0a0a;   /* hero bg */
+  --color-dark-section:     #111114;   /* deploy section */
+  --color-dark-card:        #18181b;   /* zinc-900 cards */
+  --color-dark-page:        #000000;   /* anonymize section */
+
+  /* Dark borders */
+  --color-dark-border:      rgba(255, 255, 255, 0.10);
+  --color-dark-border-soft: rgba(255, 255, 255, 0.06);
+
+  /* Dark foregrounds */
+  --color-dark-fg-1:        #fafafa;   /* headings */
+  --color-dark-fg-2:        #e4e4e7;   /* zinc-200 — body */
+  --color-dark-fg-3:        #a1a1aa;   /* zinc-400 — secondary */
+  --color-dark-fg-4:        #71717a;   /* zinc-500 — muted */
+  --color-dark-fg-5:        #52525b;   /* zinc-600 — disabled */
+
+  /* ═══════════════════════════════════════════
+     COLORS — STATUS / SEMANTIC
+  ═══════════════════════════════════════════ */
+
+  --color-status-pass:        #34d399;   /* emerald-400 — PASS */
+  --color-status-pass-bg:     rgba(52, 211, 153, 0.12);
+  --color-status-pass-border: rgba(52, 211, 153, 0.20);
+
+  --color-status-warning:        #fbbf24;   /* amber-400 — WARNING */
+  --color-status-warning-bg:     rgba(251, 191, 36, 0.12);
+  --color-status-warning-border: rgba(251, 191, 36, 0.20);
+
+  --color-status-fail:        #f87171;   /* red-400 — FAIL */
+  --color-status-fail-bg:     rgba(248, 113, 113, 0.12);
+  --color-status-fail-border: rgba(248, 113, 113, 0.20);
+
+  --color-status-pending:     #e4e4e7;   /* zinc-200 */
+  --color-status-completed:   #61eec2;   /* primary */
+  --color-status-processing:  #fff3cd;
+  --color-status-error:       #fca5a5;
+
+  /* ═══════════════════════════════════════════
+     COLORS — CHART / DATA VIZ
+  ═══════════════════════════════════════════ */
+
+  --color-chart-series-1:   #61eec2;   /* primary mint */
+  --color-chart-series-2:   #0ea5e9;   /* sky-500 */
+  --color-chart-series-3:   #a855f7;   /* purple-500 */
+  --color-chart-series-4:   #f97316;   /* orange-500 */
+  --color-chart-series-5:   #22c55e;   /* green-500 */
+  --color-chart-series-6:   #eab308;   /* yellow-500 */
+  --color-chart-series-7:   #ef4444;   /* red-500 */
+  --color-chart-series-8:   #6366f1;   /* indigo-500 */
+  --color-chart-positive:   #61eec3;
+  --color-chart-negative:   #ee6161;
+  --color-chart-neutral:    #c8ebef;
+  --color-chart-grid:       #e5e7eb;
+  --color-chart-axis:       #9ca3af;
+  --color-chart-label:      #71717a;
+
+  /* ═══════════════════════════════════════════
+     COLORS — ACCENT (supplemental)
+  ═══════════════════════════════════════════ */
+
+  --color-accent-blue:         #3b82f6;
+  --color-accent-blue-light:   #93c5fd;
+  --color-accent-purple:       #8b5cf6;
+  --color-accent-cyan:         #8ee6ff;
+  --color-accent-danger:       #ef4444;
+  --color-electric-violet:     #c4b5fd;
+  --color-azure-blue:          #7dd3fc;
+  --color-electric-green:      #6ee7b7;
+  --color-gold-bright:         #fde047;
+
+  /* ═══════════════════════════════════════════
+     SPACING
+  ═══════════════════════════════════════════ */
+
+  --space-1:    0.25rem;   /*  4px */
+  --space-2:    0.5rem;    /*  8px */
+  --space-3:    0.75rem;   /* 12px */
+  --space-4:    1rem;      /* 16px */
+  --space-5:    1.25rem;   /* 20px */
+  --space-6:    1.5rem;    /* 24px */
+  --space-8:    2rem;      /* 32px */
+  --space-10:   2.5rem;    /* 40px */
+  --space-12:   3rem;      /* 48px */
+  --space-16:   4rem;      /* 64px */
+  --space-20:   5rem;      /* 80px */
+  --space-24:   6rem;      /* 96px */
+  --space-32:   8rem;      /* 128px */
+
+  /* ═══════════════════════════════════════════
+     BORDER RADIUS
+  ═══════════════════════════════════════════ */
+
+  --radius-xs:   0.125rem;   /*  2px — PRIMARY; used on almost everything */
+  --radius-sm:   0.25rem;    /*  4px — rare */
+  --radius-md:   0.375rem;   /*  6px — hero CTAs only */
+  --radius-lg:   0.5rem;     /*  8px — not used in product */
+  --radius-full: 9999px;     /* pill — never used on UI elements */
+
+  /* ═══════════════════════════════════════════
+     SHADOWS
+  ═══════════════════════════════════════════ */
+
+  --shadow-sm:      0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-card:    0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-hover:   0 20px 50px -12px rgba(0, 0, 0, 0.10);   /* card hover */
+  --shadow-icon:    drop-shadow(0 4px 16px rgba(0, 0, 0, 0.50));   /* floating icons */
+
+  /* ═══════════════════════════════════════════
+     TRANSITIONS
+  ═══════════════════════════════════════════ */
+
+  --ease-out:       cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out:    cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast:  100ms;
+  --duration-base:  150ms;
+  --duration-slow:  300ms;
+  --duration-xslow: 500ms;
+
+  --transition-base: var(--duration-base) var(--ease-in-out);
+  --transition-slow: var(--duration-slow) var(--ease-in-out);
+}
+
+
+/* ═══════════════════════════════════════════
+   SEMANTIC ELEMENT STYLES
+   (Copy these into your component CSS)
+═══════════════════════════════════════════ */
+
+/* Kicker / section label */
+.kicker {
+  font: var(--type-kicker);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-widest);
+  color: var(--color-fg-4);
+}
+.kicker--primary { color: var(--color-primary-foreground); }
+.kicker--dark     { color: var(--color-dark-fg-4); }
+
+/* Heading styles */
+.h1 { font: var(--type-h1); color: var(--color-fg-1); }
+.h2 { font: var(--type-h2); color: var(--color-fg-1); }
+.h3 { font: var(--type-h3); color: var(--color-fg-1); }
+.h4 { font: var(--type-h4); color: var(--color-fg-1); }
+
+/* Body text */
+.body-lg { font: var(--type-body-lg); color: var(--color-fg-3); }
+.body    { font: var(--type-body);    color: var(--color-fg-3); }
+.body-sm { font: var(--type-body-sm); color: var(--color-fg-4); }
+
+/* Mono / code */
+.mono    { font: var(--type-mono);    font-family: var(--font-mono); }
+.mono-xs { font: var(--type-mono-xs); font-family: var(--font-mono); }
+
+/* ─── Primary CTA Button ─── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 1rem;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-wide);
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+  border-radius: var(--radius-xs);
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--transition-base);
+  text-decoration: none;
+}
+.btn-primary:hover { background-color: var(--color-primary-dark); }
+.btn-primary:disabled { opacity: 0.6; pointer-events: none; }
+
+/* ─── Secondary Button ─── */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 1rem;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--fw-bold);
+  background-color: var(--color-surface);
+  color: var(--color-fg-1);
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--color-border-strong);
+  cursor: pointer;
+  transition: background-color var(--transition-base);
+  text-decoration: none;
+}
+.btn-secondary:hover { background-color: var(--color-gray-100); }
+
+/* ─── Ghost Button (dark bg) ─── */
+.btn-ghost-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 1.5rem;
+  font-size: var(--text-sm);
+  font-weight: var(--fw-medium);
+  color: var(--color-dark-fg-3);
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: color var(--transition-base), border-color var(--transition-base);
+  text-decoration: none;
+}
+.btn-ghost-dark:hover { color: var(--color-dark-fg-1); border-color: rgba(255,255,255,0.20); }
+
+/* ─── Chip / Badge ─── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.6875rem;
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-wider);
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--color-border);
+  background: var(--color-gray-50);
+  color: var(--color-fg-4);
+}
+.chip--primary { background: var(--color-primary-light); border-color: transparent; color: var(--color-fg-1); }
+.chip--dark    { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.08); color: var(--color-dark-fg-3); }
+
+/* ─── Status Pills ─── */
+.status-pass    { background: var(--color-status-pass-bg);    color: var(--color-status-pass);    border: 1px solid var(--color-status-pass-border); }
+.status-warning { background: var(--color-status-warning-bg); color: var(--color-status-warning); border: 1px solid var(--color-status-warning-border); }
+.status-fail    { background: var(--color-status-fail-bg);    color: var(--color-status-fail);    border: 1px solid var(--color-status-fail-border); }
+
+/* ─── Card (light) ─── */
+.card-light {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  padding: var(--space-6);
+  transition: box-shadow var(--transition-slow);
+}
+.card-light:hover { box-shadow: var(--shadow-hover); }
+
+/* ─── Card (dark) ─── */
+.card-dark {
+  background: var(--color-dark-card);
+  border: 1px solid var(--color-dark-border);
+  border-radius: var(--radius-xs);
+  padding: var(--space-6);
+}
+
+/* ─── Focus ring ─── */
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--color-primary);
+}
