@@ -1,103 +1,86 @@
-// Nav.jsx — Lunoryx website navigation
+// Applications Lunoryx, présentées dans le menu « Apps » de la navigation.
+const LUNORYX_APPS = [
+  {
+    name: 'Prospair', status: 'Accès privé', icon: 'assets/prospair-mark.svg',
+    text: 'Aller chercher vos clients : un agent IA qui prospecte sur LinkedIn, relance et décroche vos rendez-vous.',
+    href: 'mailto:contact@lunoryx.com?subject=Acc%C3%A8s%20Prospair', cta: 'Demander un accès'
+  },
+  {
+    name: 'Lumina', status: 'En construction', soon: true,
+    text: 'Être trouvé : votre visibilité sur Google et dans les réponses des IA, suivie et améliorée.'
+  }
+];
 
-function Nav() {
-  const [scrolled, setScrolled] = React.useState(false);
-  const [compact, setCompact] = React.useState(false);
-
+function AppsMenu({ open, setOpen }) {
+  const h = React.createElement;
+  const root = React.useRef(null);
+  const timer = React.useRef(0);
   React.useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    const onResize = () => setCompact(window.innerWidth < 760);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onResize);
-    onResize();
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onResize);
+    if (!open) return;
+    const onKey = e => {
+      if (e.key !== 'Escape') return;
+      setOpen(false);
+      root.current?.querySelector('.apps-trigger')?.focus();
     };
-  }, []);
-
-  const navBg = scrolled ? 'rgba(10,10,10,0.95)' : 'transparent';
-  const navBorder = scrolled ? '1px solid rgba(255,255,255,0.08)' : 'none';
-  const linkColor = scrolled ? '#a1a1aa' : '#d4d4d8';
-  const links = [
-    ['Report', '#sample-report'],
-    ['Monitor', '#monitor'],
-    ['Workflow', '#workflow'],
-    ['Trust', '#trust'],
-    ['Pricing', '#pricing'],
-  ];
-
-  return React.createElement('nav', {
-    style: {
-      position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50,
-      transition: 'background 0.3s, border-color 0.3s',
-      background: navBg,
-      borderBottom: navBorder,
-      backdropFilter: scrolled ? 'blur(12px)' : 'none',
-      WebkitBackdropFilter: scrolled ? 'blur(12px)' : 'none',
-    }
-  }, [
-    React.createElement('div', { key: 'bar', style: { height: 8, background: '#61eec2' } }),
-    React.createElement('div', {
-      key: 'shell',
-      style: { maxWidth: 1280, margin: '0 auto', padding: '0 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 64, gap: 24 }
-    }, [
-      React.createElement('a', {
-        key: 'logo', href: '#hero',
-        style: { display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', flexShrink: 0 }
-      }, [
-        React.createElement('img', { key: 'img', src: '../../assets/lunoryx-o-white.png', width: 26, height: 26, alt: 'Lunoryx', style: { width: 26, height: 'auto' } }),
-        React.createElement('span', { key: 'name', style: { fontFamily: 'IBM Plex Sans', fontWeight: 700, fontSize: 17, color: '#fafafa', letterSpacing: '0.02em' } }, 'LUNORYX')
-      ]),
-      React.createElement('div', { key: 'links', style: { display: compact ? 'none' : 'flex', gap: 28, alignItems: 'center' } },
-        links.map(([label, href]) => React.createElement('a', {
-          key: label, href,
-          style: { color: linkColor, fontSize: 13, textDecoration: 'none', transition: 'color 0.15s', fontFamily: 'IBM Plex Sans' },
-          onMouseOver: e => e.target.style.color = '#fafafa',
-          onMouseOut: e => e.target.style.color = linkColor
-        }, label))
-      ),
-      React.createElement('a', {
-        key: 'cta', href: '#cta',
-        style: {
-          display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-          height: 36, padding: '0 16px', fontSize: 12, fontWeight: 700,
-          textTransform: 'uppercase', letterSpacing: '0.02em',
-          background: '#61eec2', color: '#0f172a', borderRadius: 2,
-          textDecoration: 'none', transition: 'background 0.15s', fontFamily: 'IBM Plex Sans', whiteSpace: 'nowrap', flexShrink: 0
-        },
-        onMouseOver: e => e.target.style.background = '#4fe6bb',
-        onMouseOut: e => e.target.style.background = '#61eec2'
-      }, 'Request audit')
-    ]),
-    compact && React.createElement('div', {
-      key: 'mobile-links',
-      style: {
-        borderTop: '1px solid rgba(255,255,255,0.08)',
-        background: 'rgba(10,10,10,0.92)',
-        overflowX: 'auto',
-        WebkitOverflowScrolling: 'touch',
-      }
-    },
-      React.createElement('div', {
-        style: {
-          display: 'flex', gap: 18, alignItems: 'center',
-          padding: '9px 24px 10px', minWidth: 'max-content'
-        }
-      },
-        [
-          ['Report', '#sample-report'],
-          ['Trust', '#trust'],
-          ['Pricing', '#pricing'],
-          ['Models', '#models'],
-        ].map(([label, href]) => React.createElement('a', {
-          key: label,
-          href,
-          style: { color: '#d4d4d8', fontSize: 12, textDecoration: 'none', fontFamily: 'IBM Plex Sans', whiteSpace: 'nowrap' }
-        }, label))
-      )
-    )
-  ]);
+    const onDown = e => { if (!root.current?.contains(e.target)) setOpen(false); };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onDown);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onDown);
+    };
+  }, [open, setOpen]);
+  React.useEffect(() => () => clearTimeout(timer.current), []);
+  // Survol à la souris (comme Apple) ; au toucher et au clavier, le bouton ouvre et ferme.
+  const hover = wanted => e => {
+    if (e.pointerType !== 'mouse') return;
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setOpen(wanted), wanted ? 90 : 200);
+  };
+  const card = app => {
+    const body = [
+      app.icon
+        ? h('img', { key: 'i', className: 'app-icon', src: app.icon, alt: '', width: 44, height: 44 })
+        : h('span', { key: 'i', className: 'app-icon app-icon-lumina', 'aria-hidden': true }, '✳'),
+      h('span', { key: 't', className: 'app-copy' },
+        h('span', { className: 'app-head' }, h('strong', null, app.name), h('span', { className: 'app-status' + (app.soon ? ' is-soon' : '') }, app.status)),
+        h('span', { className: 'app-text' }, app.text),
+        app.cta && h('span', { className: 'app-cta' }, app.cta, h('span', { 'aria-hidden': true }, ' →')))
+    ];
+    return h('li', { key: app.name },
+      app.href
+        ? h('a', { className: 'app-card', href: app.href, onClick: () => setOpen(false) }, body)
+        : h('div', { className: 'app-card is-static' }, body));
+  };
+  return h('div', {
+    className: 'apps-menu', ref: root, 'data-open': open,
+    onPointerEnter: hover(true), onPointerLeave: hover(false),
+    onBlur: e => { if (!root.current?.contains(e.relatedTarget)) setOpen(false); }
+  },
+    h('button', { type: 'button', className: 'apps-trigger', 'aria-expanded': open, 'aria-controls': 'apps-panel', onClick: () => setOpen(!open) },
+      'Apps',
+      h('svg', { viewBox: '0 0 12 12', width: 12, height: 12, 'aria-hidden': true }, h('path', { d: 'M2.5 4.5 6 8l3.5-3.5', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round' }))),
+    h('div', { id: 'apps-panel', className: 'apps-panel', role: 'region', 'aria-label': 'Applications Lunoryx' },
+      h('p', { className: 'apps-label' }, 'Applications Lunoryx'),
+      h('ul', null, LUNORYX_APPS.map(card))));
 }
 
-Object.assign(window, { Nav });
+function Nav({ setOffer }) {
+  const h = React.createElement;
+  const [appsOpen, setAppsOpen] = React.useState(false);
+  const [navBottom, setNavBottom] = React.useState(0);
+  const navRef = React.useRef(null);
+  React.useEffect(() => {
+    if (appsOpen) setNavBottom(Math.max(0, navRef.current?.getBoundingClientRect().bottom || 0));
+  }, [appsOpen]);
+  return h('nav', { className: 'acq-nav', 'aria-label': 'Navigation principale', ref: navRef },
+    h('div', { className: 'acq-nav-inner' },
+      h('a', { className: 'acq-brand', href: '#hero' },
+        h('img', { src: 'assets/lunoryx-o-black.png', alt: '', width: 31, height: 31 }), h('img', { className: 'brand-type', src: 'assets/lunoryx-display.svg', alt: 'Lunoryx', width: 114, height: 15 })),
+      h('div', { className: 'acq-links' },
+        [['Rapport', '#preuves'], ['Méthode', '#process'], ['Tarifs', '#pricing']].map(
+          ([name, href]) => h('a', { key: href, href }, name)),
+        h(AppsMenu, { open: appsOpen, setOpen: setAppsOpen })),
+      h('a', { className: 'acq-contact', href: '#diagnostic', onClick: () => setOffer('Diagnostic découverte') }, 'Diagnostic gratuit', h('span', { 'aria-hidden': true }, ' ↗'))),
+    h('div', { className: 'apps-backdrop', 'data-open': appsOpen, style: { top: navBottom }, 'aria-hidden': true, onClick: () => setAppsOpen(false) }));
+}

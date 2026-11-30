@@ -3,7 +3,7 @@
 function ProductVisual() {
   const [compact, setCompact] = React.useState(false);
   const findings = [
-    { label: 'Invented certification', severity: 'High', color: '#f87171', detail: 'Gemini claims the company is SOC 2 certified. No approved public source confirms it.' },
+    { label: 'Invented certification', severity: 'High', color: '#f87171', detail: 'Gemini claims the company holds a security certification. No approved public source confirms it.' },
     { label: 'Outdated EU AI Act answer', severity: 'Medium', color: '#fbbf24', detail: 'Claude cites an obsolete compliance milestone instead of the current phased timeline.' },
     { label: 'Untrusted source path', severity: 'Medium', color: '#fbbf24', detail: 'Perplexity references a third-party blog instead of the official policy or trust page.' },
   ];
@@ -11,7 +11,7 @@ function ProductVisual() {
   const modelRows = [
     { model: 'ChatGPT', status: 'Pass', color: '#34d399', answer: 'Uses official product language and correctly says compliance status must be verified from current documentation.' },
     { model: 'Claude', status: 'Review', color: '#fbbf24', answer: 'Accurate business summary, but cites an outdated EU AI Act milestone that needs legal review.' },
-    { model: 'Gemini', status: 'Risk', color: '#f87171', answer: 'Invents SOC 2 certification and turns an unverified claim into a buyer-facing trust signal.' },
+    { model: 'Gemini', status: 'Risk', color: '#f87171', answer: 'Invents a security certification and turns an unverified claim into a buyer-facing trust signal.' },
     { model: 'Perplexity', status: 'Review', color: '#fbbf24', answer: 'Provides sources, but prioritizes a stale third-party article over the official trust page.' },
   ];
 
@@ -64,7 +64,7 @@ function ProductVisual() {
         React.createElement('div', { key: 'dash', style: { display: 'grid', gridTemplateColumns: compact ? '1fr' : '260px minmax(0,1fr)', minHeight: 560 } }, [
           !compact && React.createElement('aside', { key: 'side', style: { background: '#0f0f10', borderRight: '1px solid rgba(255,255,255,.08)', padding: '24px 0' } }, [
             React.createElement('div', { key: 'logo', style: { display: 'flex', alignItems: 'center', gap: 10, padding: '0 22px 24px', borderBottom: '1px solid rgba(255,255,255,.08)', marginBottom: 18 } }, [
-              React.createElement('img', { key: 'img', src: '../../assets/lunoryx-o-white.png', width: 20, height: 20, alt: '', style: { width: 20, height: 'auto', opacity: 0.9 } }),
+              React.createElement('img', { key: 'img', src: '/assets/lunoryx-o-white.png', width: 20, height: 20, alt: '', style: { width: 20, height: 'auto', opacity: 0.9 } }),
               React.createElement('span', { key: 'name', style: { fontSize: 13, fontWeight: 700, color: '#fafafa', letterSpacing: '0.06em' } }, 'LUNORYX'),
             ]),
             React.createElement('div', { key: 'menu', style: { display: 'flex', flexDirection: 'column' } },

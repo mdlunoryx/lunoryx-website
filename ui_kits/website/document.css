@@ -198,6 +198,9 @@ code {
 }
 
 @media print {
+  .doc-actions { display: none; }
+  .doc-page article, .doc-page dt { break-inside: avoid; }
+  .doc-page h2, .doc-page h3, .doc-page dt { break-after: avoid; }
   body.document-page {
     background: #fff;
   }

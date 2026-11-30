@@ -1,0 +1,13 @@
+:root { --lunoryx-type: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+body, body.document-page { font-family: var(--lunoryx-type); }
+body :is(h1,h2,h3,h4,h5,h6), .hero-inner h1 em, .folio, .doc-kicker, .kicker {
+  font-family: var(--lunoryx-type);
+  font-style: normal;
+  letter-spacing: 0;
+}
+.hero-inner h1 em { font-size: inherit; line-height: inherit; font-weight: inherit; }
+.lab-intro > p { font-family: var(--lunoryx-type); font-style: normal; }
+.acq-brand .brand-type, .doc-brand .brand-type { display: block; width: 114px; height: auto; }
+.brand-type-light { filter: brightness(0) invert(1); }
+.brand-signoff { display: block; width: min(670px,100%); height: auto; opacity: .14; }
+@media (max-width: 380px) { .acq-brand .brand-type { width: 94px; } }

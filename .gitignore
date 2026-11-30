@@ -2,3 +2,5 @@
 .playwright-cli/
 .claude/
 output/
+dist/
+.wrangler/
