@@ -47,4 +47,19 @@ cat > "$DIST_DIR/_redirects" <<'EOF'
 /home / 301
 EOF
 
+# Seuls les chemins de Prospair passent par functions/_middleware.js (aiguillage vers son serveur) ;
+# le reste du site est servi en statique, sans invoquer de fonction.
+cat > "$DIST_DIR/_routes.json" <<'EOF'
+{
+  "version": 1,
+  "include": [
+    "/produits/prospair",
+    "/produits/prospair/*",
+    "/.well-known/oauth-authorization-server/*",
+    "/.well-known/oauth-protected-resource/*"
+  ],
+  "exclude": []
+}
+EOF
+
 echo "Production bundle ready in dist/"

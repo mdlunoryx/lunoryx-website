@@ -91,3 +91,41 @@ Recommended DNS change:
 - Verify favicon and provider logos load from `/assets`.
 - Add analytics only after confirming GDPR/cookie requirements.
 - Test desktop and mobile before switching DNS.
+
+## Prospair sous lunoryx.com/produits/prospair
+
+L'application Prospair (serveur Next.js, dépôt `mdlunoryx/prospair`) est servie sous `/produits/prospair` par
+`functions/_middleware.js`, une Function Cloudflare Pages qui transmet ces chemins au serveur Prospair. Le reste du
+site reste statique : `scripts/build-production.sh` écrit `dist/_routes.json`, qui limite la Function à :
+
+- `/produits/prospair` et `/produits/prospair/*` ;
+- `/.well-known/oauth-authorization-server/produits/prospair…` et `/.well-known/oauth-protected-resource/produits/prospair…`
+  (découverte OAuth des assistants IA, réécrite vers `/produits/prospair/.well-known/…`).
+
+Variables du projet Pages `lunoryx` (Réglages > Variables et secrets, environnement Production) :
+
+| Variable | Valeur |
+| --- | --- |
+| `PROSPAIR_ORIGIN` | Adresse du serveur Prospair, ex. `https://prospair-origin.lunoryx.com` |
+| `PROXY_SECRET` | Secret aléatoire, identique au secret `PROXY_SECRET` de Prospair (transmet l'adresse du visiteur) |
+
+Sans `PROSPAIR_ORIGIN`, ou si le serveur ne répond pas, la Function sert une page « Prospair arrive ici très bientôt »
+(503) au lieu d'une erreur.
+
+Côté Prospair (variables GitHub de l'environnement `production`) : `BASE_PATH=/produits/prospair`,
+`APP_URL=https://lunoryx.com/produits/prospair`, `APP_HOST=<nom du serveur d'origine>` et le secret `PROXY_SECRET`.
+Adresses de retour à déclarer : `https://lunoryx.com/produits/prospair/api/linkedin/callback` (LinkedIn) et
+`https://lunoryx.com/produits/prospair/api/auth/google/callback` (Google).
+
+Publier depuis la racine du dépôt, pour que `functions/` soit envoyé avec `dist/` :
+
+```bash
+scripts/build-production.sh
+npx wrangler pages deploy dist --project-name lunoryx --branch main
+```
+
+Essai en local (Prospair construit avec `NEXT_PUBLIC_BASE_PATH=/produits/prospair` et lancé sur le port 3205) :
+
+```bash
+npx wrangler pages dev dist --port 8788 --binding PROSPAIR_ORIGIN=http://127.0.0.1:3205 --binding PROXY_SECRET=essai
+```

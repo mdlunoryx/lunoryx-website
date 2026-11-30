@@ -3,7 +3,7 @@ const LUNORYX_APPS = [
   {
     name: 'Prospair', status: 'Accès privé', icon: 'assets/prospair-mark.svg',
     text: 'Aller chercher vos clients : un agent IA qui prospecte sur LinkedIn, relance et décroche vos rendez-vous.',
-    href: 'mailto:contact@lunoryx.com?subject=Acc%C3%A8s%20Prospair', cta: 'Demander un accès'
+    href: '/produits/prospair', cta: 'Découvrir Prospair'
   },
   {
     name: 'Lumina', status: 'En construction', soon: true,
