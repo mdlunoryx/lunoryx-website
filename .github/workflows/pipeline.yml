@@ -1,0 +1,152 @@
+name: Pipeline
+
+# main → production (lunoryx.com) · pull requests → vérifications + aperçu sur pages.dev
+# Hébergement : Cloudflare Pages, projet « lunoryx » (site statique de dist/ + Function Prospair de functions/).
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: pipeline-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Vérifications (syntaxe, liens, aiguillage Prospair, essai dans Chrome)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      # Syntaxe des scripts, liens et fichiers référencés, _routes.json, sitemap,
+      # copies .jsx, et l'aiguillage functions/_middleware.js contre un serveur Prospair simulé
+      - run: npm test
+      # Site servi par wrangler pages dev (comme Cloudflare : _headers, _redirects, Function Prospair),
+      # ouvert dans le Chrome du runner en largeur ordinateur et mobile
+      - name: Essai dans Chrome
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: npm run check:browser
+      - name: Captures de l'essai
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: captures
+          path: test-results/
+          retention-days: 7
+
+  deploy:
+    name: ${{ github.event_name == 'pull_request' && 'Aperçu Cloudflare Pages' || 'Déploiement production (lunoryx.com)' }}
+    needs: check
+    # Les pull requests venues d'un fork n'ont pas accès aux secrets : pas d'aperçu pour elles
+    if: >-
+      (github.event_name != 'pull_request' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: ${{ github.event_name == 'pull_request' && 'preview' || 'production' }}
+      url: ${{ steps.deploy.outputs.public }}
+    concurrency:
+      group: deploy-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || 'production' }}
+      cancel-in-progress: false
+    env:
+      # « main » est la branche de production du projet Pages ; toute autre valeur crée un aperçu
+      CF_BRANCH: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || 'main' }}
+      COMMIT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      COMMIT_MESSAGE: ${{ github.event.pull_request.title || github.event.head_commit.message || 'Publication manuelle' }}
+      PRODUCTION_URL: https://lunoryx.com
+    steps:
+      - name: Configuration présente ?
+        id: cfg
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::warning title=Publication ignorée::Secret CLOUDFLARE_API_TOKEN ou CLOUDFLARE_ACCOUNT_ID manquant. Voir la section Pipeline de PRODUCTION.md."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.cfg.outputs.ready == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - if: steps.cfg.outputs.ready == 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - if: steps.cfg.outputs.ready == 'true'
+        run: npm ci
+      - if: steps.cfg.outputs.ready == 'true'
+        run: npm run build
+
+      # Lancé depuis la racine du dépôt : wrangler envoie dist/ et compile functions/ (aiguillage Prospair)
+      - name: Publier sur Cloudflare Pages
+        id: deploy
+        if: steps.cfg.outputs.ready == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: "false"
+          WRANGLER_OUTPUT_FILE_PATH: ${{ runner.temp }}/wrangler-output.ndjson
+        run: |
+          npx wrangler pages deploy dist \
+            --project-name lunoryx \
+            --branch "$CF_BRANCH" \
+            --commit-hash "$COMMIT_SHA" \
+            --commit-message "${COMMIT_MESSAGE%%$'\n'*}"
+          # url : adresse propre à ce déploiement (contrôles) · alias : adresse stable de l'aperçu (pr-N.….pages.dev)
+          node -e '
+            const lines = require("fs").readFileSync(process.argv[1], "utf8").trim().split("\n").map(JSON.parse);
+            const d = lines.reverse().find((l) => l.type === "pages-deploy-detailed" || l.type === "pages-deploy") || {};
+            const https = (u) => (u && !/^https?:/.test(u) ? `https://${u}` : u || "");
+            console.log(`url=${https(d.url)}`);
+            console.log(`alias=${https(d.alias)}`);
+          ' "$WRANGLER_OUTPUT_FILE_PATH" > "$RUNNER_TEMP/deploy.env"
+          url=$(sed -n 's/^url=//p' "$RUNNER_TEMP/deploy.env")
+          alias=$(sed -n 's/^alias=//p' "$RUNNER_TEMP/deploy.env")
+          [ -n "$url" ] || { echo "::error::Adresse du déploiement introuvable dans la sortie de wrangler"; exit 1; }
+          if [ "$CF_BRANCH" = main ]; then public="$PRODUCTION_URL"; else public="${alias:-$url}"; fi
+          { echo "url=$url"; echo "public=$public"; } >> "$GITHUB_OUTPUT"
+          { echo "### Publié sur Cloudflare Pages"; echo "- Adresse : $public"; echo "- Ce déploiement : $url"; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Contrôle après publication
+        if: steps.cfg.outputs.ready == 'true'
+        env:
+          URL: ${{ steps.deploy.outputs.url }}
+        run: |
+          status() { curl -s -o /dev/null -w "%{http_code}" "$@" || true; }
+          for path in / /robots.txt /sitemap.xml /Nav.js /OrbitScene.js /assets/lunoryx-display.svg; do
+            c=$(status -f --retry 5 --retry-delay 5 --retry-all-errors "$URL$path"); echo "$c $URL$path"
+            [ "$c" = 200 ] || { echo "::error::$URL$path répond $c"; exit 1; }
+          done
+          # Function Prospair : l'application (2xx/3xx) ou la page « bientôt » (503), jamais 404 ni 500
+          c=$(status "$URL/produits/prospair"); echo "$c $URL/produits/prospair"
+          case "$c" in 2??|3??|503) ;; *) echo "::error::/produits/prospair répond $c : la Function Prospair n'est pas active"; exit 1 ;; esac
+
+      # lunoryx.com doit servir exactement les fichiers du déploiement (le cache de Cloudflare peut mettre un instant)
+      - name: lunoryx.com sert la nouvelle version
+        if: steps.cfg.outputs.ready == 'true' && github.event_name != 'pull_request'
+        env:
+          URL: ${{ steps.deploy.outputs.url }}
+        run: |
+          fingerprint() { for p in / /Nav.js /Hero.js /OrbitScene.js /Sections.js /studio.css; do curl -fsS "$1$p?v=$GITHUB_RUN_ID" | sha256sum; done | sha256sum; }
+          expected=$(fingerprint "$URL")
+          for i in $(seq 1 12); do
+            [ "$(fingerprint "$PRODUCTION_URL")" = "$expected" ] && { echo "$PRODUCTION_URL est à jour"; exit 0; }
+            sleep 10
+          done
+          echo "::error::$PRODUCTION_URL ne sert pas encore la version publiée (2 min d'attente). Vérifier le domaine personnalisé du projet Pages."
+          exit 1

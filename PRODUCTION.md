@@ -129,3 +129,37 @@ Essai en local (Prospair construit avec `NEXT_PUBLIC_BASE_PATH=/produits/prospai
 ```bash
 npx wrangler pages dev dist --port 8788 --binding PROSPAIR_ORIGIN=http://127.0.0.1:3205 --binding PROXY_SECRET=essai
 ```
+
+## Pipeline (GitHub Actions)
+
+`.github/workflows/pipeline.yml` publie le site à chaque push sur `main` :
+
+| Étape | Quand | Ce qu'elle fait |
+| --- | --- | --- |
+| Vérifications | chaque push et pull request | `npm test` : syntaxe des scripts, liens et fichiers référencés, `_routes.json`, sitemap, copies `.jsx`, aiguillage Prospair (serveur simulé) · `npm run check:browser` : site servi par `wrangler pages dev`, ouvert dans Chrome en largeur ordinateur et mobile (console, images, scène du hero, menu Apps, débordement) |
+| Déploiement production | push sur `main` (ou lancement manuel) | `wrangler pages deploy` vers le projet `lunoryx`, contrôle de l'adresse du déploiement, puis vérification que `https://lunoryx.com` sert bien les nouveaux fichiers |
+| Aperçu | pull request ouverte depuis ce dépôt | même publication sur une branche `pr-<numéro>` : adresse `https://pr-<numéro>.lunoryx-d99.pages.dev`, lunoryx.com n'est pas touché |
+
+Sans les deux secrets ci-dessous, les vérifications tournent et la publication est ignorée (avertissement dans le résumé du run).
+
+Secrets du dépôt (Settings > Secrets and variables > Actions) :
+
+| Secret | Valeur |
+| --- | --- |
+| `CLOUDFLARE_API_TOKEN` | Jeton Cloudflare : My Profile > API Tokens > Create Token > Custom token, permission **Account › Cloudflare Pages › Edit**, limité au compte Lunoryx |
+| `CLOUDFLARE_ACCOUNT_ID` | Identifiant du compte (tableau de bord Cloudflare, colonne de droite de Workers & Pages) |
+
+```bash
+gh secret set CLOUDFLARE_API_TOKEN -R mdlunoryx/lunoryx-website
+gh secret set CLOUDFLARE_ACCOUNT_ID -R mdlunoryx/lunoryx-website
+```
+
+Pour exiger une validation avant chaque mise en production : Settings > Environments > `production` > Required reviewers.
+
+Mêmes contrôles en local :
+
+```bash
+npm ci
+npm test
+npm run check:browser   # utilise le Chrome installé (ou CHROME_PATH)
+```

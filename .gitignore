@@ -5,3 +5,4 @@ output/
 dist/
 .wrangler/
 node_modules/
+test-results/
