@@ -1,4 +1,4 @@
-// Aiguillage functions/_middleware.js : lunoryx.com/produits/prospair → serveur Prospair.
+// Aiguillage functions/_middleware.js : lunoryx.com/produits/prospair → serveur Prospair, lunoryx.com/lumina → serveur Lumina.
 // Le serveur d'origine est simulé (fetch remplacé) : aucun appel réseau.
 import { test, afterEach } from "node:test";
 import assert from "node:assert/strict";
@@ -26,7 +26,7 @@ function call(path, { env = { PROSPAIR_ORIGIN: ORIGIN }, headers = {}, method = 
 
 test("le reste du site n'est pas touché", async () => {
   const calls = origin(() => new Response("ne doit pas être appelé"));
-  for (const path of ["/", "/produits", "/produits/prospairx", "/.well-known/oauth-authorization-server"]) {
+  for (const path of ["/", "/produits", "/produits/prospairx", "/luminax", "/produits/lumina", "/.well-known/oauth-authorization-server", "/.well-known/oauth-protected-resource/autre"]) {
     const { res, nextCalled } = await call(path);
     assert.ok(nextCalled(), path);
     assert.equal(await res.text(), "statique");
@@ -109,4 +109,35 @@ test("serveur Prospair injoignable ou en erreur de passerelle : page « bientôt
   }
   origin(() => new Response("introuvable", { status: 404 }));
   assert.equal((await call("/produits/prospair/inconnu")).res.status, 404, "les autres erreurs de l'application passent telles quelles");
+});
+
+// ---------- Lumina ----------
+
+const LUMINA = "https://lumina-origine.example.invalid";
+
+test("Lumina : sans LUMINA_ORIGIN, sa propre page « bientôt disponible », même si Prospair est configuré", async () => {
+  const { res } = await call("/lumina", { env: { PROSPAIR_ORIGIN: ORIGIN } });
+  assert.equal(res.status, 503);
+  const html = await res.text();
+  assert.match(html, /Lumina arrive ici très bientôt/);
+  assert.match(html, /<title>Lumina · Bientôt disponible<\/title>/);
+  assert.match(html, /subject=Acc%C3%A8s%20Lumina/);
+});
+
+test("Lumina : chemins, découverte OAuth et redirections vers son propre serveur, avec le secret partagé", async () => {
+  const calls = origin((url) => (url.endsWith("/lumina/app") ? new Response(null, { status: 307, headers: { location: `${LUMINA}/lumina/login` } }) : new Response("ok")));
+  const env = { PROSPAIR_ORIGIN: ORIGIN, LUMINA_ORIGIN: `${LUMINA}/`, PROXY_SECRET: "partagé" };
+  await call("/lumina/api/sites?x=1", { env, headers: { "cf-connecting-ip": "203.0.113.9" } });
+  await call("/.well-known/oauth-protected-resource/lumina/api/mcp", { env });
+  const { res } = await call("/lumina/app", { env });
+  await call("/produits/prospair/app", { env });
+  assert.deepEqual(calls.map((c) => c.url), [
+    `${LUMINA}/lumina/api/sites?x=1`,
+    `${LUMINA}/lumina/.well-known/oauth-protected-resource/api/mcp`,
+    `${LUMINA}/lumina/app`,
+    `${ORIGIN}/produits/prospair/app`,
+  ]);
+  assert.equal(calls[0].init.headers.get("x-client-ip"), "203.0.113.9");
+  assert.equal(calls[0].init.headers.get("x-proxy-secret"), "partagé");
+  assert.equal(res.headers.get("location"), "https://lunoryx.com/lumina/login");
 });

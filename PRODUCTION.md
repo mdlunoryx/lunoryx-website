@@ -107,7 +107,8 @@ Variables du projet Pages `lunoryx` (Réglages > Variables et secrets, environne
 | Variable | Valeur |
 | --- | --- |
 | `PROSPAIR_ORIGIN` | Adresse du serveur Prospair, ex. `https://prospair-origin.lunoryx.com` |
-| `PROXY_SECRET` | Secret aléatoire, identique au secret `PROXY_SECRET` de Prospair (transmet l'adresse du visiteur) |
+| `LUMINA_ORIGIN` | Adresse du serveur Lumina : `https://lumina.ithri.ai` (voir ci-dessous) |
+| `PROXY_SECRET` | Secret aléatoire, identique au secret `PROXY_SECRET` de Prospair et de Lumina (transmet l'adresse du visiteur) |
 
 Sans `PROSPAIR_ORIGIN`, ou si le serveur ne répond pas, la Function sert une page « Prospair arrive ici très bientôt »
 (503) au lieu d'une erreur.
@@ -129,6 +130,13 @@ Essai en local (Prospair construit avec `NEXT_PUBLIC_BASE_PATH=/produits/prospai
 ```bash
 npx wrangler pages dev dist --port 8788 --binding PROSPAIR_ORIGIN=http://127.0.0.1:3205 --binding PROXY_SECRET=essai
 ```
+
+## Lumina sous lunoryx.com/lumina
+
+L'application Lumina (SEO et GEO, dépôt `mdlunoryx/lumina`) passe par la même Function, sous `/lumina` et `/lumina/*`,
+avec sa découverte OAuth (`/.well-known/oauth-*/lumina…`). Son serveur d'origine est la pile `lumina-prod` de la VM,
+joignable par le tunnel Cloudflare à `https://lumina.ithri.ai` ; voir `deploy/prod/README.md` dans le dépôt Lumina.
+Sans `LUMINA_ORIGIN`, `/lumina` sert « Lumina arrive ici très bientôt » (503).
 
 ## Pipeline (GitHub Actions)
 

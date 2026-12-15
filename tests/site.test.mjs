@@ -24,8 +24,8 @@ function walk(dir) {
 const files = (ext) => walk(DIST).filter((p) => p.endsWith(ext));
 const read = (p) => readFileSync(p, "utf8");
 
-// Chemins servis par la Function Prospair (functions/_middleware.js), absents de dist/ par nature
-const DYNAMIC = /^\/produits\/prospair(\/|$)/;
+// Chemins servis par la Function des applications (functions/_middleware.js), absents de dist/ par nature
+const DYNAMIC = /^\/(produits\/prospair|lumina)(\/|$)/;
 
 function target(fromFile, ref) {
   const clean = ref.split("#")[0].split("?")[0];
@@ -102,7 +102,7 @@ test("fichiers cités dans les scripts et les CSS existent", () => {
   assert.deepEqual(missing, [], "références introuvables");
 });
 
-test("_routes.json : la Function ne sert que Prospair et la découverte OAuth", () => {
+test("_routes.json : la Function ne sert que les applications (Prospair, Lumina) et la découverte OAuth", () => {
   const routes = JSON.parse(read(join(DIST, "_routes.json")));
   assert.equal(routes.version, 1);
   assert.ok(routes.include.length + routes.exclude.length <= 100, "Cloudflare limite à 100 règles");
@@ -110,6 +110,8 @@ test("_routes.json : la Function ne sert que Prospair et la découverte OAuth", 
   assert.deepEqual(routes.include.sort(), [
     "/.well-known/oauth-authorization-server/*",
     "/.well-known/oauth-protected-resource/*",
+    "/lumina",
+    "/lumina/*",
     "/produits/prospair",
     "/produits/prospair/*",
   ]);
