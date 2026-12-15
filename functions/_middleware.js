@@ -1,25 +1,55 @@
-// Aiguillage de lunoryx.com/produits/prospair vers le serveur de l'application Prospair.
-// Le reste du site reste statique : dist/_routes.json ne fait passer par ici que les chemins de Prospair
-// et la découverte OAuth des assistants IA (/.well-known/oauth-*/produits/prospair…, RFC 8414 et 9728).
+// Aiguillage des applications de la plateforme Lunoryx vers leurs serveurs :
+//   lunoryx.com/produits/prospair → serveur Prospair (PROSPAIR_ORIGIN)
+//   lunoryx.com/lumina            → serveur Lumina (LUMINA_ORIGIN)
+// Le reste du site reste statique : dist/_routes.json ne fait passer par ici que les chemins de ces applications
+// et la découverte OAuth des assistants IA (/.well-known/oauth-*/<chemin de l'application>…, RFC 8414 et 9728).
 //
 // Variables du projet Cloudflare Pages (Réglages > Variables et secrets) :
-//   PROSPAIR_ORIGIN  adresse du serveur Prospair, ex. https://prospair-origin.lunoryx.com (sans barre finale)
-//   PROXY_SECRET     secret partagé avec Prospair (même valeur des deux côtés) : transmet l'adresse du visiteur
-// Sans PROSPAIR_ORIGIN, ou si le serveur ne répond pas, une page « bientôt disponible » est servie.
+//   PROSPAIR_ORIGIN  adresse du serveur Prospair, ex. https://prospair.ithri.ai (sans barre finale)
+//   LUMINA_ORIGIN    adresse du serveur Lumina, ex. https://lumina.ithri.ai (sans barre finale)
+//   PROXY_SECRET     secret partagé avec les applications (même valeur des deux côtés) : transmet l'adresse du visiteur
+// Sans l'adresse d'une application, ou si son serveur ne répond pas, une page « bientôt disponible » est servie.
 
-const BASE = "/produits/prospair";
-const WELL_KNOWN = /^\/\.well-known\/(oauth-authorization-server|oauth-protected-resource)\/produits\/prospair(\/.*)?$/;
+const APPS = [
+  {
+    base: "/produits/prospair",
+    origin: "PROSPAIR_ORIGIN",
+    name: "Prospair",
+    mark: "/assets/prospair-mark.svg",
+    pitch: "L'agent IA qui prospecte sur LinkedIn, relance et décroche vos rendez-vous est en accès privé.",
+  },
+  {
+    base: "/lumina",
+    origin: "LUMINA_ORIGIN",
+    name: "Lumina",
+    mark: null,
+    pitch: "Le suivi SEO et GEO qui vous fait trouver sur Google et citer par les IA est en accès privé.",
+  },
+];
+const WELL_KNOWN = /^\/\.well-known\/(oauth-authorization-server|oauth-protected-resource)(\/.*)$/;
 const HOP_BY_HOP = ["connection", "keep-alive", "proxy-connection", "transfer-encoding", "upgrade", "te", "trailer"];
+
+const within = (path, base) => path === base || path.startsWith(`${base}/`);
+
+// L'application d'un chemin, et le chemin à demander à son serveur
+function route(pathname) {
+  const wk = pathname.match(WELL_KNOWN);
+  if (wk) {
+    const app = APPS.find((a) => within(wk[2], a.base));
+    return app ? { app, path: `${app.base}/.well-known/${wk[1]}${wk[2].slice(app.base.length)}` } : null;
+  }
+  const app = APPS.find((a) => within(pathname, a.base));
+  return app ? { app, path: pathname } : null;
+}
 
 export async function onRequest({ request, env, next }) {
   const url = new URL(request.url);
-  let path = url.pathname;
-  const wellKnown = path.match(WELL_KNOWN);
-  if (wellKnown) path = `${BASE}/.well-known/${wellKnown[1]}${wellKnown[2] ?? ""}`;
-  else if (path !== BASE && !path.startsWith(`${BASE}/`)) return next();
+  const r = route(url.pathname);
+  if (!r) return next();
+  const { app, path } = r;
 
-  const origin = (env.PROSPAIR_ORIGIN || "").replace(/\/+$/, "");
-  if (!origin) return unavailable();
+  const origin = (env[app.origin] || "").replace(/\/+$/, "");
+  if (!origin) return unavailable(app);
   const target = new URL(path + url.search, origin);
 
   const headers = new Headers(request.headers);
@@ -45,9 +75,9 @@ export async function onRequest({ request, env, next }) {
       redirect: "manual",
     });
   } catch {
-    return unavailable();
+    return unavailable(app);
   }
-  if (res.status === 502 || res.status === 504) return unavailable();
+  if (res.status === 502 || res.status === 504) return unavailable(app);
 
   // Une redirection vers le serveur d'origine repasse par lunoryx.com
   const out = new Response(res.body, res);
@@ -59,14 +89,14 @@ export async function onRequest({ request, env, next }) {
   return out;
 }
 
-function unavailable() {
+function unavailable(app) {
   const html = `<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Prospair · Bientôt disponible</title>
+<title>${app.name} · Bientôt disponible</title>
 <style>
   body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f2f4ee; color: #17211d; font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
   main { max-width: 440px; padding: 32px 24px; text-align: center; }
@@ -79,10 +109,10 @@ function unavailable() {
 </head>
 <body>
 <main>
-  <img src="/assets/prospair-mark.svg" alt="">
-  <h1>Prospair arrive ici très bientôt</h1>
-  <p>L'agent IA qui prospecte sur LinkedIn, relance et décroche vos rendez-vous est en accès privé.</p>
-  <p><a href="mailto:contact@lunoryx.com?subject=Acc%C3%A8s%20Prospair">Demander un accès</a></p>
+  ${app.mark ? `<img src="${app.mark}" alt="">` : ""}
+  <h1>${app.name} arrive ici très bientôt</h1>
+  <p>${app.pitch}</p>
+  <p><a href="mailto:contact@lunoryx.com?subject=${encodeURIComponent(`Accès ${app.name}`)}">Demander un accès</a></p>
   <a class="back" href="/">← Retour à Lunoryx</a>
 </main>
 </body>

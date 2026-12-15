@@ -47,7 +47,7 @@ cat > "$DIST_DIR/_redirects" <<'EOF'
 /home / 301
 EOF
 
-# Seuls les chemins de Prospair passent par functions/_middleware.js (aiguillage vers son serveur) ;
+# Seuls les chemins des applications (Prospair, Lumina) passent par functions/_middleware.js (aiguillage vers leur serveur) ;
 # le reste du site est servi en statique, sans invoquer de fonction.
 cat > "$DIST_DIR/_routes.json" <<'EOF'
 {
@@ -55,6 +55,8 @@ cat > "$DIST_DIR/_routes.json" <<'EOF'
   "include": [
     "/produits/prospair",
     "/produits/prospair/*",
+    "/lumina",
+    "/lumina/*",
     "/.well-known/oauth-authorization-server/*",
     "/.well-known/oauth-protected-resource/*"
   ],
